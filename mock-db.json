@@ -1,0 +1,24 @@
+{
+  "9213915": {
+    "folio": "9213915",
+    "nombre": "Juan Pérez",
+    "fecha": "2025-01-07",
+    "documentos": [
+      { "tipo": "INE", "estado": "Cargado", "archivo": "ine_juan_perez.pdf", "restringido": true, "fechaSubida": "2025-01-05" },
+      { "tipo": "Comprobante de domicilio", "estado": "Cargado", "archivo": "comprobante_domicilio.pdf", "restringido": false, "fechaSubida": "2025-01-06" },
+      { "tipo": "Contrato", "estado": "Pendiente", "archivo": null, "restringido": true, "fechaSubida": null }
+    ]
+  },
+  "1002003": {
+    "folio": "1002003",
+    "nombre": "María López",
+    "fecha": "2025-02-15",
+    "documentos": [
+      { "tipo": "INE", "estado": "Cargado", "archivo": "ine_maria_lopez.pdf", "restringido": true, "fechaSubida": "2025-02-10" },
+      { "tipo": "Comprobante de domicilio", "estado": "Pendiente", "archivo": null, "restringido": false, "fechaSubida": null },
+      { "tipo": "Contrato", "estado": "Cargado", "archivo": "contrato_maria_lopez.pdf", "restringido": true, "fechaSubida": "2025-02-14" },
+      { "tipo": "Tarjeta de Credito", "estado": "Cargado", "archivo": "tarjeta_9213915.pdf", "restringido": true, "fechaSubida": "2025-02-12" }
+
+    ]
+  }
+}

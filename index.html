@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Docukeeper – Pre Folio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <main class="page">
+    <section class="card">
+      <h1 class="title">Pre Folio</h1>
+
+      <div class="row">
+        <label class="sr-only" for="folio-input">Pre Folio</label>
+        <input id="folio-input" class="input" type="text" placeholder="Captura el prefolio" inputmode="numeric"
+          aria-label="Número de pre folio" />
+
+        <button class="btn btn-primary" id="btn-buscar">
+          <span class="icon" aria-hidden="true">
+            <!-- lupa -->
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+              <path
+                d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79L20 21.5 21.5 20l-6-6zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+            </svg>
+          </span>
+          Buscar
+        </button>
+
+
+
+        <input id="file-input" type="file" class="hidden" multiple accept="image/*,.pdf,.jpg,.jpeg,.png" />
+      </div>
+
+      <!-- Resultados -->
+      <div id="results" class="results hidden" aria-live="polite"></div>
+
+      <!-- Carga de archivos (cola) -->
+      <section id="uploader" class="uploader hidden" aria-live="polite">
+        <h2 class="uploader__title">Nueva Carga</h2>
+        <div class="uploader__controls">
+          <label for="upload-type">Tipo de documento</label>
+          <select id="upload-type" class="input" style="max-width: 280px;">
+            <option value="INE">INE</option>
+            <option value="Comprobante de domicilio">Comprobante de domicilio</option>
+            <option value="Contrato">Contrato</option>
+            <option value="Otro">Otro</option>
+          </select>
+          <button class="btn" id="btn-apply-type" title="Asignar tipo a todos en la cola">Aplicar a todos</button>
+          <button class="btn btn-primary" id="btn-select-files">Seleccionar archivos</button>
+          <button class="btn" id="btn-consolidar">Consolidar</button>
+          <button class="btn" id="btn-limpiar">Limpiar</button>
+        </div>
+        <div id="upload-queue" class="queue">
+          <p class="queue__empty">No hay archivos en la cola.</p>
+        </div>
+      </section>
+    </section>
+
+    <!-- Modal de vista previa -->
+    <div class="modal" id="preview-modal" aria-hidden="true" role="dialog" aria-modal="false"
+      aria-labelledby="preview-title">
+      <div class="modal__backdrop" data-close></div>
+      <div class="modal__dialog" role="document">
+        <div class="modal__content">
+          <header class="modal__header">
+            <h2 id="preview-title">Vista Previa</h2>
+            <button class="modal__close" title="Cerrar" aria-label="Cerrar" data-close>&times;</button>
+          </header>
+          <div class="modal__body">
+            <p>Resultados de la búsqueda del pre folio <strong id="preview-folio">—</strong>.</p>
+            <div id="preview-list"></div>
+          </div>
+          <footer class="modal__footer">
+            <button class="btn" data-close>Cerrar</button>
+          </footer>
+        </div>
+      </div>
+    </div>
+    <input type="hidden" id="type_user" value="supervisor">
+  </main>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
